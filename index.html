@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Una Sorpresa per Te 💖</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe0ec 0%, #ffc2d9 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 28px;
+      box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+      overflow: hidden;
+      border: 2px solid #ffb3cf;
+      position: relative;
+    }
+
+    .app-header {
+      background: linear-gradient(90deg, #ff6b9d, #ff8fab);
+      color: white;
+      text-align: center;
+      padding: 16px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+
+    .screen {
+      padding: 36px 24px;
+      text-align: center;
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hearts-deco {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      color: #c9184a;
+      font-size: 1.65rem;
+      margin-bottom: 28px;
+      line-height: 1.3;
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, #ff4d8d, #ff75a0);
+      color: white;
+      border: none;
+      padding: 16px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 141, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .btn-pink:active {
+      transform: scale(0.96);
+    }
+
+    .card-preview {
+      background: #fff0f5;
+      border: 2px dashed #ff8fab;
+      border-radius: 20px;
+      padding: 24px 18px;
+      margin-bottom: 24px;
+      color: #590d22;
+      line-height: 1.6;
+    }
+
+    .card-preview h2 {
+      color: #c9184a;
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .card-preview p {
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+
+    .signature {
+      font-weight: bold;
+      color: #c9184a;
+      margin-top: 14px;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <div class="app-header">💖 Buon Anniversario 💖</div>
+
+    <!-- Schermata 1 -->
+    <div id="screen1" class="screen active">
+      <div class="hearts-deco">💕 ✨ 💕</div>
+      <h1>Vuoi scoprire la tua sorpresa?</h1>
+      <button class="btn-pink" onclick="mostraSorpresa()">Scopri la tua sorpresa 💖</button>
+    </div>
+
+    <!-- Schermata 2 -->
+    <div id="screen2" class="screen">
+      <div class="card-preview">
+        <div style="font-size: 1.5rem; margin-bottom: 8px;">💗 💞 💗</div>
+        <h2>Buon anniversario, Principessa!</h2>
+        <p>
+          Per festeggiare insieme, ho pensato a un momento tutto per noi, lontano da tutti.
+        </p>
+        <p>
+          Prepara il costume: <strong>andremo alle terme insieme</strong>, tra baccini e coccole!
+        </p>
+        <div class="signature">Ludovico</div>
+      </div>
+
+      <button class="btn-pink" onclick="scaricaPDF()">Scarica PDF 📥</button>
+    </div>
+  </div>
+
+  <script>
+    function mostraSorpresa() {
+      document.getElementById('screen1').classList.remove('active');
+      document.getElementById('screen2').classList.add('active');
+    }
+
+    function scaricaPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a5'
+      });
+
+      // Sfondo rosa chiaro
+      doc.setFillColor(255, 240, 245);
+      doc.rect(0, 0, 148, 210, 'F');
+
+      // Bordo decorativo rosa
+      doc.setDrawColor(255, 143, 171);
+      doc.setLineWidth(1.5);
+      doc.roundedRect(10, 10, 128, 190, 8, 8, 'S');
+
+      // Titolo
+      doc.setTextColor(201, 24, 74);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(20);
+      doc.text("Buon anniversario, Principessa!", 74, 45, { align: "center" });
+
+      // Testo
+      doc.setTextColor(89, 13, 34);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(13);
+      const testo = [
+        "Per festeggiare insieme, ho pensato a un",
+        "momento tutto per noi, lontano da tutti.",
+        "",
+        "Prepara il costume:",
+        "andremo alle terme insieme,",
+        "tra baccini e coccole!"
+      ];
+      doc.text(testo, 74, 75, { align: "center", lineHeightFactor: 1.6 });
+
+      // Firma
+      doc.setTextColor(201, 24, 74);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      doc.text("Ludovico", 74, 155, { align: "center" });
+
+      // Cuoricini testuali
+      doc.setFontSize(14);
+      doc.text("<3  <3  <3", 74, 175, { align: "center" });
+
+      doc.save("biglietto_anniversario_terme.pdf");
+    }
+  </script>
+</body>
+</html>
